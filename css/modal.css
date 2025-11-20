@@ -1,0 +1,57 @@
+#fechar-modal {
+    position: absolute;
+    background-color: red;
+    color: white;
+    border: none;
+    width: 20px;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgb(221, 0, 0);
+    }
+}
+
+.register-modal.abrir{
+    display: flex;
+}
+.register-modal {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    background-color: #2B3035;
+
+    .register-music {
+        background-color: #212529;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        width: 600px;
+        height: 400px;
+
+        #fechar-modal {
+            right: 585px;
+            top: 225px;
+        }
+
+        .register-file {
+            border: 2px dashed #4B48CC;
+            padding: 60px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        label {
+            margin: 10px 0px
+        }
+    }
+}

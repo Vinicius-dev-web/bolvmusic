@@ -1,0 +1,328 @@
+/* PLayer Music */
+
+.player {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    #playermusic {
+        display: flex;
+        /* flex-direction: column; */
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+        padding: 20px;
+        /* max-width: 600px; */
+        width: 100%;
+        height: 100%;
+        background-color: var(--cor-primaria);
+    }
+
+    .upload-area-music {
+        width: 100%;
+        height: 200px;
+        border: 2px dashed #aaa;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .preview-cover {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: none;
+        /* aparece só depois */
+        border-radius: 15px;
+    }
+
+    .upload-label {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        text-align: center;
+        font-size: 18px;
+        color: #999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    input[type="file"] {
+        margin-bottom: 15px;
+    }
+
+    ul {
+        list-style: none;
+        width: 100%;
+        /* overflow-y: auto; */
+        border: 1px solid #2B3035;
+        border-radius: 8px;
+
+        li {
+            padding: 10px;
+            cursor: pointer;
+            /* border-bottom: 1px solid #eee; */
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            &:hover {
+                background-color: var(--fundo-primario-dark);
+            }
+
+            &.active {
+                background-color: var(--fundo-secundario-dark);
+                font-weight: bold;
+            }
+        }
+    }
+
+    audio {
+        width: 100%;
+        margin-top: 20px;
+        outline: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 8px 16px;
+        background: #6c63ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &:hover {
+            background: #4b48cc;
+        }
+    }
+
+}
+
+/* LISTA PRINCIPAL */
+
+h1 {
+    margin: 40px 0px;
+}
+
+#playlist,
+#pllaylist-m {
+    margin: 10px 0px;
+
+}
+
+.arrow-btn {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 80px;
+    font-size: 2rem;
+    cursor: pointer;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    transition: 0.2s;
+    user-select: none;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+}
+
+
+#btn-left {
+    position: absolute;
+    left: 100px;
+    top: 1100px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+#btn-right {
+    position: absolute;
+    right: 100px;
+    top: 1100px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+#playlist-m {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+#playlist-m {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px;
+    cursor: grab;
+    scroll-behavior: smooth;
+    user-select: none;
+
+    /* degrade para esconder as laterais */
+    -webkit-mask-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 1) 10%,
+            rgba(0, 0, 0, 1) 90%,
+            rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 1) 10%,
+            rgba(0, 0, 0, 1) 90%,
+            rgba(0, 0, 0, 0) 100%);
+
+
+    &::-webkit-scrollbar {
+        height: 0;
+        /* esconde a barra do scroll */
+    }
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &.active {
+        cursor: grabbing;
+    }
+
+    .music-item {
+        flex: 0 0 350px;
+        height: 350px;
+
+        display: flex;
+        flex-direction: column;
+
+        background: #1a1a1a;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        gap: 12px;
+
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .music-item:hover {
+        background: #242424;
+    }
+
+    .music-item.active {
+        border-color: #00ff88;
+        background: #0f0f0f;
+    }
+
+    .cover-thumb {
+        width: 100%;
+        height: 250px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 0 8px #000;
+    }
+
+    .music-item span {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0 10px 10px;
+        font-weight: 500;
+    }
+
+    .card {
+        min-width: 180px;
+        flex: 0 0 auto;
+        border-radius: 10px;
+    }
+}
+
+
+
+
+
+#playlist {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    /* CARD DE MÚSICA */
+    .music-item {
+        display: flex;
+        flex-direction: column;
+
+        background: #1a1a1a;
+
+        gap: 12px;
+        /* padding: 12px 15px; */
+        border-radius: 12px;
+        border: 2px solid transparent;
+        width: 350px;
+        height: 350px;
+
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    /* Ao passar o mouse */
+    .music-item:hover {
+        background: #242424;
+        /* transform: scale(1.02); */
+    }
+
+    /* Card ativo */
+    .music-item.active {
+        border-color: #00ff88;
+        background: #0f0f0f;
+        /* transform: scale(1.03); */
+    }
+
+    /* THUMBNAIL DA CAPA */
+    .cover-thumb {
+        width: 100%;
+        height: 250px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0px 0px 8px #000;
+    }
+
+    /* NOME DA MÚSICA */
+    .music-item span {
+        font-size: 1.1rem;
+        color: #fff;
+        font-weight: 500;
+        padding: 10px;
+    }
+
+    /* BOTÃO DE DELETE */
+    .delete-btn {
+        margin-left: auto;
+        background: #ff3c3c;
+        color: white;
+        border: none;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .delete-btn:hover {
+        background: #ff0000;
+        transform: scale(1.1);
+    }
+
+
+    img {
+        width: 250px;
+    }
+}

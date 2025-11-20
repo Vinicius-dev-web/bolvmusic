@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500&family=League+Spartan:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/variaveis.css">
+
+    <title>Bolvmusic</title>
+</head>
+
+<body>
+
+    <div class="login-user">
+
+        <form action="">
+
+            <img src="img/iconsite.jpg" alt="">
+
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Senha" required>
+
+            <button type="submit" onclick="login(); return false">Entrar</button>
+
+            <div id="error"></div>
+        </form>
+
+    </div>
+</body>
+
+<script>
+
+    function login() {
+
+        email = document.getElementById("email").value
+        senha = document.getElementById("password").value
+
+        if (email == "user@net" && senha == "123") {
+
+            location.href = "index.html";
+
+            // window.open = ("index.html", "_blank")
+
+        }
+        else if(email != "user@net"){
+
+            error = document.getElementById("error").innerHTML = "Email inválido!"
+
+        }
+        else if(senha != "123"){
+
+            error = document.getElementById("error").innerHTML = "Senha inválida!"
+            
+        }
+        
+        else{
+
+            error = document.getElementById("error").innerHTML = "Algo deu errado."
+
+        }
+    }
+</script>
+
+</html>
